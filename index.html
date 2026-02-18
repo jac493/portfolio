@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhire Jacques | Software Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #6366f1; 
+            --accent: #fbbf24; 
+            --bg: #030712;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #f3f4f6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- REAL MADRID LOADING SCREEN --- */
+        #preloader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #030712;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease;
+        }
+
+        .loader-logo {
+            width: 80px;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 5px var(--accent)); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 20px var(--accent)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 5px var(--accent)); }
+        }
+
+        .loader-text {
+            margin-top: 15px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+
+        /* --- BACKGROUND & CONTAINER --- */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle at 50% -10%, #1e1b4b, transparent);
+            z-index: -1;
+        }
+
+        .container { 
+            width: 90%; 
+            max-width: 1000px; 
+            margin: auto; 
+            opacity: 0; /* Hidden until loaded */
+            transform: translateY(20px);
+            transition: all 1s ease;
+        }
+
+        .container.loaded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HEADER & ICONS --- */
+        header { text-align: center; padding: 40px 10px; }
+        
+        .profile-img {
+            width: clamp(140px, 20vw, 170px);
+            height: clamp(140px, 20vw, 170px);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            border: 4px solid var(--accent);
+            object-fit: cover;
+            margin-bottom: 20px;
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.2);
+        }
+
+        h1 { 
+            font-size: clamp(2rem, 8vw, 3rem); 
+            font-weight: 800; 
+            background: linear-gradient(to right, #fff, var(--accent)); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+
+        .social-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            width: 55px; height: 55px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 1.5rem; text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px);
+            background: var(--primary);
+            border-color: var(--accent);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        /* --- CONTENT CARDS --- */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 25px;
+            margin-bottom: 25px;
+        }
+
+        h2 { font-size: 1.4rem; color: var(--accent); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+
+        .btn-live {
+            display: inline-block; margin-top: 15px; background: var(--accent); color: #000;
+            padding: 10px 25px; border-radius: 50px; text-decoration: none; font-weight: 800;
+        }
+
+        /* --- GRID --- */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        /* --- FORM --- */
+        .contact-form input, .contact-form textarea {
+            width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+            padding: 12px; border-radius: 10px; color: white; margin-bottom: 10px; font-family: inherit;
+        }
+
+        .btn-submit {
+            width: 100%; background: var(--primary); color: white; padding: 15px;
+            border-radius: 10px; font-weight: 800; border: none; cursor: pointer;
+        }
+
+        footer { text-align: center; padding: 40px 0; opacity: 0.4; font-size: 0.8rem; border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" class="loader-logo" alt="RM">
+        <div class="loader-text">HALA MADRID</div>
+    </div>
+
+    <div class="bg-glow"></div>
+
+    <div class="container" id="main-content">
+        <header>
+            <img src="real.jpg" alt="Muhire Jacques" class="profile-img">
+            <h1>Muhire Jacques</h1>
+            <p style="color: var(--accent); font-weight: 600; margin-top: 10px;">"Give up is NOT an option"</p>
+            <p style="opacity: 0.7; font-size: 0.9rem;">💯 1st MOM | 👨‍👩‍👧‍👧 FAM | 🙏 GOD FIRST</p>
+
+            <div class="social-container">
+                <a href="https://github.com/jac493" target="_blank" class="social-btn"><i class="fab fa-github"></i></a>
+                <a href="https://instagram.com/_its_real_jac_" target="_blank" class="social-btn" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);"><i class="fab fa-instagram"></i></a>
+                <a href="tel:0794135890" class="social-btn" style="background: #25d366;"><i class="fas fa-phone"></i></a>
+                <a href="mailto:jacreal3@gmail.com" class="social-btn" style="background: #ea4335;"><i class="fas fa-envelope"></i></a>
+            </div>
+        </header>
+
+        <section class="glass-card">
+            <h2><i class="fas fa-code"></i> Projects</h2>
+            <div style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 15px; border: 1px solid var(--border);">
+                <h3>Currency Converter</h3>
+                <p style="opacity: 0.8; font-size: 0.9rem; margin: 10px 0;">JavaScript based real-time exchange tool for professional use.</p>
+                <a href="https://jac493.github.io/curency_converter" target="_blank" class="btn-live">TRY APP</a>
+            </div>
+        </section>
+
+        <div class="grid-layout">
+            <section class="glass-card">
+                <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                <p style="font-size: 0.9rem;"><strong>Mubuga TSS</strong><br>Software Dev Level 4</p><br>
+                <p style="font-size: 0.9rem;"><strong>College Amahoro</strong><br>O'Level Cert.</p>
+            </section>
+
+            <section class="glass-card">
+                <h2><i class="fas fa-star"></i> Skills</h2>
+                <p>✔ PHP / MySQL</p>
+                <p>✔ JavaScript ES6</p>
+                <p>✔ HTML5 / CSS3</p>
+                <p>✔ Server Admin</p>
+            </section>
+        </div>
+
+        <section class="glass-card">
+            <h2><i class="fas fa-paper-plane"></i> Contact Jacques</h2>
+            <form action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" class="contact-form">
+                <input type="text" name="name" placeholder="Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <textarea name="message" rows="4" placeholder="Message..." required></textarea>
+                <button type="submit" class="btn-submit">SEND 🚀</button>
+            </form>
+        </section>
+
+        <footer>
+            Built by Muhire Jacques &bull; 2026 &bull; Karongi, Rwanda
+        </footer>
+    </div>
+
+    <script>
+        // SCRIPT TO HIDE PRELOADER
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            const content = document.getElementById('main-content');
+            
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                content.classList.add('loaded');
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 800);
+            }, 1500); // 1.5 seconds loading time
+        });
+    </script>
+</body>
+</html>
